@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Карьера - Система Навыков и Правила</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .card.level-start::before {
+            background: linear-gradient(90deg, #81C784, #66BB6A);
+        }
+
+        .card.level-junior::before {
+            background: linear-gradient(90deg, #64B5F6, #42A5F5);
+        }
+
+        .card.level-middle::before {
+            background: linear-gradient(90deg, #FFB74D, #FFA726);
+        }
+
+        .card.level-senior::before {
+            background: linear-gradient(90deg, #EF5350, #E53935);
+        }
+
+        .card.level-lead::before {
+            background: linear-gradient(90deg, #AB47BC, #8E24AA);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .level-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .level-start .level-badge {
+            background: linear-gradient(135deg, #81C784, #66BB6A);
+        }
+
+        .level-junior .level-badge {
+            background: linear-gradient(135deg, #64B5F6, #42A5F5);
+        }
+
+        .level-middle .level-badge {
+            background: linear-gradient(135deg, #FFB74D, #FFA726);
+        }
+
+        .level-senior .level-badge {
+            background: linear-gradient(135deg, #EF5350, #E53935);
+        }
+
+        .level-lead .level-badge {
+            background: linear-gradient(135deg, #AB47BC, #8E24AA);
+        }
+
+        .level-title {
+            flex: 1;
+        }
+
+        .level-title h2 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .level-title p {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .requirement {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .requirement-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .requirement-content {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .skills-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .skills-title {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .skill-card.base {
+            background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+            color: white;
+            border: none;
+        }
+
+        .skill-card.advanced {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+            color: white;
+            border: none;
+        }
+
+        .skill-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .skill-type {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .skill-requirement {
+            font-size: 0.9em;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .how-to-gain {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFE082 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .how-to-gain h3 {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFB74D, #FFA726);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 5px;
+        }
+
+        .step-content p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .rules-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .rules-title {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .rule {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .rule-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .rule-content {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .victory-section {
+            background: linear-gradient(135deg, #FFD54F 0%, #FFCA28 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .victory-title {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .victory-conditions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .condition {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #333;
+        }
+
+        .condition-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFB74D, #FFA726);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+
+        .condition-text {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .condition-desc {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 2em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎓 СИСТЕМА НАВЫКОВ И ПРАВИЛА</h1>
+        <p class="subtitle">IT Карьера: Полное руководство</p>
+
+        <!-- Уровни -->
+        <div class="grid">
+            <div class="card level-start">
+                <div class="card-header">
+                    <div class="level-badge">START</div>
+                    <div class="level-title">
+                        <h2>Начало пути</h2>
+                        <p>Без требований</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="requirement">
+                        <div class="requirement-title">Требуемые навыки</div>
+                        <div class="requirement-content">Нет (можешь начинать с любых навыков)</div>
+                    </div>
+                    <div class="requirement">
+                        <div class="requirement-title">Зарплата</div>
+                        <div class="requirement-content">Вариативно (зависит от клетки)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card level-junior">
+                <div class="card-header">
+                    <div class="level-badge">🎯 JR</div>
+                    <div class="level-title">
+                        <h2>Junior</h2>
+                        <p>2+ разных навыка</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="requirement">
+                        <div class="requirement-title">Требуемые навыки</div>
+                        <div class="requirement-content">Любые <span class="highlight">2 разных навыка</span></div>
+                    </div>
+                    <div class="requirement">
+                        <div class="requirement-title">Пример</div>
+                        <div class="requirement-content">Python + JavaScript = Junior ✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card level-middle">
+                <div class="card-header">
+                    <div class="level-badge">📈 MD</div>
+                    <div class="level-title">
+                        <h2>Middle</h2>
+                        <p>4 разных навыка</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="requirement">
+                        <div class="requirement-title">Требуемые навыки</div>
+                        <div class="requirement-content"><span class="highlight">4 разных навыка</span> (любые)</div>
+                    </div>
+                    <div class="requirement">
+                        <div class="requirement-title">Пример</div>
+                        <div class="requirement-content">Python, JS, SQL, Testing = Middle ✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card level-senior">
+                <div class="card-header">
+                    <div class="level-badge">⭐ SR</div>
+                    <div class="level-title">
+                        <h2>Senior</h2>
+                        <p>6 разных навыков</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="requirement">
+                        <div class="requirement-title">Требуемые навыки</div>
+                        <div class="requirement-content"><span class="highlight">6 разных навыков</span> (любые)</div>
+                    </div>
+                    <div class="requirement">
+                        <div class="requirement-title">Пример</div>
+                        <div class="requirement-content">6 разных навыков на карточке = Senior ✓</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card level-lead">
+                <div class="card-header">
+                    <div class="level-badge">🏆 LD</div>
+                    <div class="level-title">
+                        <h2>Lead</h2>
+                        <p>8+ навыков + Leadership</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="requirement">
+                        <div class="requirement-title">Требуемые навыки</div>
+                        <div class="requirement-content"><span class="highlight">8+ разных навыков</span> + <span class="highlight">Leadership</span> обязательно</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Как получить навыки -->
+        <div class="how-to-gain">
+            <h3>📚 Как получить новый навык?</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <p><strong>Зарабатывай опыт</strong> — приземляясь на работы (где ты подходишь по уровню и всем навыкам)</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <p><strong>Накопи 3 опыта</strong> — это будет одна "порция" для развития</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <p><strong>Выбери доступный навык</strong> — проверь требования в дереве навыков</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <p><strong>Трать 3 опыта</strong> — опыт обнуляется, ты получаешь навык!</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">✨</div>
+                <div class="step-content">
+                    <p><strong>Проверь уровень!</strong> — дилер объявит, если поднялся</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Все навыки -->
+        <div class="skills-section">
+            <h2 class="skills-title">🛠️ Все 10 навыков</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card base">
+                    <div class="skill-name">Python</div>
+                    <div class="skill-type">📘 Базовый</div>
+                    <div class="skill-requirement">Доступен с начала игры</div>
+                </div>
+
+                <div class="skill-card base">
+                    <div class="skill-name">JavaScript</div>
+                    <div class="skill-type">📗 Базовый</div>
+                    <div class="skill-requirement">Доступен с начала игры</div>
+                </div>
+
+                <div class="skill-card base">
+                    <div class="skill-name">Communication</div>
+                    <div class="skill-type">💬 Базовый</div>
+                    <div class="skill-requirement">Доступен с начала игры</div>
+                </div>
+
+                <div class="skill-card base">
+                    <div class="skill-name">Testing</div>
+                    <div class="skill-type">🧪 Базовый</div>
+                    <div class="skill-requirement">Доступен с начала игры</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">SQL</div>
+                    <div class="skill-type">💾 Продвинутый</div>
+                    <div class="skill-requirement">Требует: 1 базовый навык</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">Backend</div>
+                    <div class="skill-type">⚙️ Продвинутый</div>
+                    <div class="skill-requirement">Требует: Python + 2 других</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">DevOps</div>
+                    <div class="skill-type">🔧 Продвинутый</div>
+                    <div class="skill-requirement">Требует: Backend + SQL</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">System Design</div>
+                    <div class="skill-type">🏗️ Продвинутый</div>
+                    <div class="skill-requirement">Требует: Backend + DevOps</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">Product Mgmt</div>
+                    <div class="skill-type">📊 Продвинутый</div>
+                    <div class="skill-requirement">Требует: 3 разных + Communication</div>
+                </div>
+
+                <div class="skill-card advanced">
+                    <div class="skill-name">Leadership</div>
+                    <div class="skill-type">👑 Продвинутый</div>
+                    <div class="skill-requirement">Требует: 4 разных навыка</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правила зарплаты -->
+        <div class="rules-section">
+            <h2 class="rules-title">💰 Правила получения зарплаты</h2>
+
+            <div class="rule">
+                <div class="rule-title">Правило 1: УРОВЕНЬ - главное!</div>
+                <div class="rule-content">
+                    На каждой работе написан требуемый уровень (START, Junior, Middle, Senior, Lead).
+                    <br><br>
+                    <span class="highlight">❌ Если у тебя нет этого уровня → 0K (НИЧЕГО!)</span>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-title">Правило 2: НАВЫКИ - второе условие</div>
+                <div class="rule-content">
+                    Если уровень есть, проверяются требуемые навыки:
+                    <br><br>
+                    ✅ <strong>ВСЕ навыки есть</strong> → ПОЛНАЯ зарплата + 1 XP
+                    <br>
+                    🟡 <strong>НЕКОТОРЫЕ навыки есть</strong> → ПОЛОВИНА зарплаты + 0 XP
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-title">Практический пример</div>
+                <div class="rule-content">
+                    <strong>Клетка:</strong> Senior Backend (требует Senior уровень + Backend + DevOps, 110K)
+                    <br><br>
+                    <strong>Твоя ситуация:</strong> 5 навыков, но нет DevOps
+                    <br><br>
+                    ✓ Есть Senior уровень? (5 навыков?) НЕТ → 0K!
+                    <br><br>
+                    Если бы было 6+ навыков (Senior):
+                    <br>
+                    ✓ Есть Backend? ДА
+                    <br>
+                    ✓ Есть DevOps? НЕТ
+                    <br>
+                    → ПОЛОВИНА: 55K + 0 XP
+                </div>
+            </div>
+        </div>
+
+        <!-- Как победить -->
+        <div class="victory-section">
+            <h2 class="victory-title">🏆 КАК ПОБЕДИТЬ?</h2>
+            
+            <div class="victory-conditions">
+                <div class="condition">
+                    <div class="condition-number">1</div>
+                    <div class="condition-text">LEAD уровень</div>
+                    <div class="condition-desc">
+                        Достигни Lead уровень:
+                        <br><strong>8+ разных навыков + Leadership</strong>
+                        <br><br>
+                        (8 навыков из 10 возможных + обязательно Leadership)
+                    </div>
+                </div>
+
+                <div class="condition">
+                    <div class="condition-number">2</div>
+                    <div class="condition-text">Пройди 25+ клеток</div>
+                    <div class="condition-desc">
+                        Продвинься на минимум 25 клеток по доске
+                        <br><br>
+                        (На доске 50 клеток, это половина пути)
+                    </div>
+                </div>
+
+                <div class="condition">
+                    <div class="condition-number">3</div>
+                    <div class="condition-text">Заработай 500K+ рублей</div>
+                    <div class="condition-desc">
+                        Накопи сумму всех полученных зарплат
+                        <br><br>
+                        (Работы дают 40-180K за раз)
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 25px; color: #333; font-size: 1.2em; font-weight: bold;">
+                ✅ ВСЕ ТРИ УСЛОВИЯ → <span style="background: white; padding: 5px 15px; border-radius: 8px;">ПОБЕЖДАЕШЬ! 🎉</span>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

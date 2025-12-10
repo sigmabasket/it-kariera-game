@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Карьера - Игровая Доска</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .legend {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            font-size: 0.85em;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #333;
+        }
+
+        .board {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow-x: auto;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            min-width: 100%;
+        }
+
+        .cell {
+            min-height: 160px;
+            border: 3px solid #333;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.8em;
+        }
+
+        .cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        .cell-number {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .cell-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cell-title {
+            font-weight: bold;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .cell-company {
+            font-size: 0.75em;
+            color: #555;
+        }
+
+        .cell-level {
+            font-size: 0.7em;
+            font-weight: bold;
+            color: white;
+            background: rgba(0,0,0,0.4);
+            padding: 2px 4px;
+            border-radius: 3px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .cell-requirements {
+            font-size: 0.7em;
+            color: #333;
+            border-top: 1px solid rgba(0,0,0,0.2);
+            padding-top: 4px;
+        }
+
+        .cell-salary {
+            font-size: 0.9em;
+            font-weight: bold;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 3px 6px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        /* Цвета по уровням */
+        .start {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .level-start {
+            background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+            color: white;
+        }
+
+        .level-junior {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+            color: white;
+        }
+
+        .level-middle {
+            background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%);
+            color: white;
+        }
+
+        .level-senior {
+            background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);
+            color: white;
+        }
+
+        .level-lead {
+            background: linear-gradient(135deg, #AB47BC 0%, #8E24AA 100%);
+            color: white;
+        }
+
+        .event {
+            background: linear-gradient(135deg, #EC407A 0%, #E91E63 100%);
+            color: white;
+        }
+
+        .choice {
+            background: linear-gradient(135deg, #FF7043 0%, #FF5722 100%);
+            color: white;
+        }
+
+        .finish {
+            background: linear-gradient(135deg, #FFD54F 0%, #FFCA28 100%);
+            color: #333;
+        }
+
+        .finish .cell-title {
+            color: #333;
+        }
+
+        .finish .cell-salary {
+            background: rgba(0,0,0,0.3);
+            color: #333;
+        }
+
+        @media (max-width: 1400px) {
+            .board-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .board-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .board-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cell {
+                min-height: 140px;
+                font-size: 0.7em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎮 IT КАРЬЕРА: ИГРОВАЯ ДОСКА</h1>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);"></div>
+                <span>START</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);"></div>
+                <span>Начальный</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);"></div>
+                <span>Junior (2+)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%);"></div>
+                <span>Middle (4+)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #EF5350 0%, #E53935 100%);"></div>
+                <span>Senior (6+)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #AB47BC 0%, #8E24AA 100%);"></div>
+                <span>Lead (8+)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #EC407A 0%, #E91E63 100%);"></div>
+                <span>⭐ Событие</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #FF7043 0%, #FF5722 100%);"></div>
+                <span>🔀 Выбор</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #FFD54F 0%, #FFCA28 100%);"></div>
+                <span>🏆 FINISH</span>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="board-grid" id="board"></div>
+        </div>
+    </div>
+
+    <script>
+        const boardData = [
+            // START (1)
+            { number: 1, title: '🚀 START', company: 'Начало', level: 'start', requirements: 'Нет', salary: 'START' },
+
+            // НАЧАЛЬНЫЙ БЛОК (2-8): 7 клеток
+            { number: 2, title: 'Junior Dev', company: 'Startup', level: 'level-start', requirements: 'Python', salary: '45K', minLevel: 'start' },
+            { number: 3, title: '⭐ Событие', company: 'Удача', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 4, title: 'QA Engineer', company: 'Team', level: 'level-start', requirements: 'Testing', salary: '40K', minLevel: 'start' },
+            { number: 5, title: '🔀 Выбор', company: 'Путь', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 6, title: 'Frontend Dev', company: 'Startup', level: 'level-start', requirements: 'JS', salary: '45K', minLevel: 'start' },
+            { number: 7, title: '⭐ Событие', company: 'Шанс', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 8, title: '🔀 Выбор', company: 'Решение', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+
+            // JUNIOR БЛОК (9-22): 14 клеток
+            { number: 9, title: 'Backend Dev', company: 'Mail.ru', level: 'level-junior', requirements: 'Python', salary: '55K', minLevel: 'junior' },
+            { number: 10, title: 'Tester @ VK', company: 'VK', level: 'level-junior', requirements: 'Testing', salary: '50K', minLevel: 'junior' },
+            { number: 11, title: '⭐ Событие', company: 'Момент', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 12, title: 'Frontend Jr', company: 'Habr', level: 'level-junior', requirements: 'JS', salary: '55K', minLevel: 'junior' },
+            { number: 13, title: '🔀 Выбор', company: 'Развилка', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 14, title: 'Full Stack Jr', company: 'Startup', level: 'level-junior', requirements: 'Python+JS', salary: '60K', minLevel: 'junior' },
+            { number: 15, title: 'DevOps Jr', company: 'Company', level: 'level-junior', requirements: 'Backend', salary: '58K', minLevel: 'junior' },
+            { number: 16, title: '⭐ Событие', company: 'Вызов', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 17, title: 'QA Lead Jr', company: 'Яндекс', level: 'level-junior', requirements: 'Testing+Comm', salary: '62K', minLevel: 'junior' },
+            { number: 18, title: '🔀 Выбор', company: 'Точка', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 19, title: 'Python Dev+', company: 'BigCo', level: 'level-junior', requirements: 'Python', salary: '65K', minLevel: 'junior' },
+            { number: 20, title: 'Web Dev Jr', company: 'Startup', level: 'level-junior', requirements: 'JS+Test', salary: '60K', minLevel: 'junior' },
+            { number: 21, title: '⭐ Событие', company: 'Успех', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 22, title: 'JS Special', company: 'Яндекс', level: 'level-junior', requirements: 'JS', salary: '65K', minLevel: 'junior' },
+
+            // MIDDLE БЛОК (23-32): 10 клеток
+            { number: 23, title: '🔀 Выбор', company: 'К Middle', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 24, title: 'Backend Dev', company: 'BigCorp', level: 'level-middle', requirements: 'Backend+SQL', salary: '75K', minLevel: 'middle' },
+            { number: 25, title: 'DB Engineer', company: 'Habr', level: 'level-middle', requirements: 'SQL+Backend', salary: '78K', minLevel: 'middle' },
+            { number: 26, title: '⭐ Событие', company: 'Казус', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 27, title: 'DevOps Eng', company: 'Mail.ru', level: 'level-middle', requirements: 'DevOps', salary: '80K', minLevel: 'middle' },
+            { number: 28, title: 'Full Stack M', company: 'VK', level: 'level-middle', requirements: 'Backend+JS', salary: '82K', minLevel: 'middle' },
+            { number: 29, title: '⭐ Событие', company: 'Шанс', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 30, title: '🔀 Выбор', company: 'Развилка', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 31, title: 'Test Lead', company: 'BigCo', level: 'level-middle', requirements: 'Testing+Comm', salary: '75K', minLevel: 'middle' },
+            { number: 32, title: '🔀 Выбор', company: 'К Senior', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+
+            // SENIOR БЛОК (33-42): 10 клеток
+            { number: 33, title: 'Senior Backend', company: 'Яндекс', level: 'level-senior', requirements: 'Backend+SQL+DevOps', salary: '100K', minLevel: 'senior' },
+            { number: 34, title: 'Arch Senior', company: 'Enterprise', level: 'level-senior', requirements: 'SysDesign+Backend', salary: '105K', minLevel: 'senior' },
+            { number: 35, title: '⭐ Событие', company: 'Вызов', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 36, title: 'Tech Lead Sr', company: 'Mail.ru', level: 'level-senior', requirements: 'Leadership+Backend', salary: '110K', minLevel: 'senior' },
+            { number: 37, title: 'PM Senior', company: 'BigCorp', level: 'level-senior', requirements: 'Product+Comm', salary: '105K', minLevel: 'senior' },
+            { number: 38, title: '⭐ Событие', company: 'Момент', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 39, title: '🔀 Выбор', company: 'Развилка', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 40, title: 'System Arch', company: 'Enterprise', level: 'level-senior', requirements: 'SysDesign+DevOps', salary: '115K', minLevel: 'senior' },
+            { number: 41, title: 'Principal Sr', company: 'Яндекс', level: 'level-senior', requirements: '6+ skills', salary: '120K', minLevel: 'senior' },
+            { number: 42, title: '🔀 Выбор', company: 'К Lead', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+
+            // LEAD БЛОК (43-49): 7 клеток
+            { number: 43, title: 'Tech Director', company: 'BigTech', level: 'level-lead', requirements: 'Leadership+6sk', salary: '145K', minLevel: 'lead' },
+            { number: 44, title: 'VP Engineering', company: 'Yandex', level: 'level-lead', requirements: 'Leadership+7sk', salary: '155K', minLevel: 'lead' },
+            { number: 45, title: '⭐ Событие', company: 'Финал', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+            { number: 46, title: 'Startup CTO', company: 'Your Co', level: 'level-lead', requirements: 'Leadership+8sk', salary: 'Equity', minLevel: 'lead' },
+            { number: 47, title: 'Enterprise CTO', company: 'BigCorp', level: 'level-lead', requirements: 'Leadership+8sk', salary: '180K', minLevel: 'lead' },
+            { number: 48, title: '🔀 Финал', company: 'Выбор', level: 'choice', requirements: 'А/Б', salary: 'Вар.' },
+            { number: 49, title: '⭐ Финальное', company: 'Событие', level: 'event', requirements: 'Карта', salary: 'Вар.' },
+
+            // FINISH
+            { number: 50, title: '🏆 FINISH', company: 'Конец', level: 'finish', requirements: 'Lead+25кл+500K', salary: 'ПОБЕДА!' }
+        ];
+
+        function createCell(data) {
+            const cell = document.createElement('div');
+            cell.className = `cell ${data.level}`;
+            
+            let levelBadge = '';
+            if (data.minLevel) {
+                const levelNames = {
+                    'start': 'Start',
+                    'junior': 'Junior+',
+                    'middle': 'Middle+',
+                    'senior': 'Senior+',
+                    'lead': 'Lead+'
+                };
+                levelBadge = `<div class="cell-level">${levelNames[data.minLevel]}</div>`;
+            }
+
+            cell.innerHTML = `
+                <div class="cell-number">${data.number}</div>
+                <div class="cell-content">
+                    <div class="cell-title">${data.title}</div>
+                    <div class="cell-company">${data.company}</div>
+                    ${levelBadge}
+                    <div class="cell-requirements">${data.requirements}</div>
+                </div>
+                <div class="cell-salary">${data.salary}</div>
+            `;
+
+            return cell;
+        }
+
+        const board = document.getElementById('board');
+        boardData.forEach(data => {
+            board.appendChild(createCell(data));
+        });
+    </script>
+</body>
+</html>
